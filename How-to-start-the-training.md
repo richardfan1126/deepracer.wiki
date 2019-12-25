@@ -2,6 +2,8 @@ Running this stack requires you to open multiple terminal windows. If you are us
 
 [Learn more](https://linuxize.com/post/getting-started-with-tmux/)
 
+If you are using EC2, you can use my pre-baked AMI `ami-0fd74dab42fdc3380`
+
 ## Steps (For Ubuntu Linux)
 
 1. Clone the repository
