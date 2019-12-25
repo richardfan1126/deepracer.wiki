@@ -88,6 +88,9 @@ Running this stack requires you to open multiple terminal windows. If you are us
       1. Close the browser, you don't need it anymore
 
    * Copy pre-defined custom files into the bucket
+      
+      Go back to terminal
+      
       ```
       cp -r ~/deepracer/custom_files/ ~/data/bucket/
       ```
