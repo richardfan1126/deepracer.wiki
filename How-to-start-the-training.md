@@ -113,4 +113,6 @@ Running this stack requires you to open multiple terminal windows. If you are us
    docker run --rm --name dr --env-file ./robomaker.env -v $(pwd)/simulation/aws-robomaker-sample-application-deepracer/simulation_ws/src:/app/robomaker-deepracer/simulation_ws/src --network sagemaker-local -p 8080:5900 -it richardfan1126/deepracer_robomaker:console_v2.0
    ```
 
+   Exit from current session (Make sure you are not terminating the session. Keep RoboMaker running on background)
+
    
