@@ -34,8 +34,6 @@ Running this stack requires you to open multiple terminal windows. If you are us
    pip install urllib3==1.21.1
    pip install -U sagemaker-python-sdk/ awscli ipython pandas
    cd ~
-   mkdir ~/robo
-   mkdir ~/robo/container
    mkdir ~/data
    deactivate
    echo "S3_ENDPOINT_URL=http://$(hostname -i):9000" >> ~/deepracer/robomaker.env
