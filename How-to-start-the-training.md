@@ -1,4 +1,4 @@
-Running this stack requires you to open multiple terminal windows. If you are using local machine, you are fine. If you are using SSH to access local machine, I recommend you to use `tmux` to create multiple session
+Running this stack requires you to open multiple terminal windows. If you are using local machine, you are fine. If you are using SSH to access remote machine, I recommend you to use `tmux` to create multiple session
 
 [Learn more](https://linuxize.com/post/getting-started-with-tmux/)
 
