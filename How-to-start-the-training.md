@@ -7,6 +7,7 @@ Running this stack requires you to open multiple terminal windows. If you are us
 1. Clone the repository
 
    ```
+   cd ~
    git clone https://github.com/richardfan1126/deepracer.git
    cd deepracer
    git checkout -b 2020_version origin/2020_version
@@ -23,6 +24,7 @@ Running this stack requires you to open multiple terminal windows. If you are us
 
 1. Setup virtualenv / Create required folders
    ```
+   cd ~
    sudo apt update
    sudo apt install -y virtualenv python3
    virtualenv --python=python3 venv
