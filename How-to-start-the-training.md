@@ -36,7 +36,6 @@ Running this stack requires you to open multiple terminal windows. If you are us
    cd ~
    mkdir ~/data
    deactivate
-   echo "S3_ENDPOINT_URL=http://$(hostname -i):9000" >> ~/deepracer/robomaker.env
    ```
 
 1. Install Docker
@@ -60,7 +59,7 @@ Running this stack requires you to open multiple terminal windows. If you are us
 
 1. Setup Minio
    
-   * Open a new terminal window, or new `tmux` session if you are using SSH
+   1. Open a new terminal window, or new `tmux` session if you are using SSH
    
       ```
       cd ~
@@ -69,11 +68,11 @@ Running this stack requires you to open multiple terminal windows. If you are us
    
       Markdown the `AccessKey` and `SecretKey` shown, and exit from current session (Make sure you are not terminating the session. Keep Minio running on background)
    
-   * Put `AccessKey` and `SecretKey` into config files
+   1. Put `AccessKey` and `SecretKey` into config files
       * `~/deepracer/rl_coach/env.sh`
       * `~/deepracer/robomaker.env`
 
-   * Create new bucket
+   1. Create new bucket
       
       1. Open browser, and go to `http://<machine_ip>:9000`
 
@@ -85,7 +84,7 @@ Running this stack requires you to open multiple terminal windows. If you are us
 
       1. Close the browser, you don't need it anymore
 
-   * Copy pre-defined custom files into the bucket
+   1. Copy pre-defined custom files into the bucket
       
       Go back to terminal
       
@@ -95,27 +94,33 @@ Running this stack requires you to open multiple terminal windows. If you are us
 
 1. Run SageMaker
    
-   Open a new terminal window, or new `tmux` session if you are using SSH
+   1. Open a new terminal window, or new `tmux` session if you are using SSH
    
-   ```
-   source ~/venv/bin/activate
-   cd ~/deepracer/rl_coach/
-   source env.sh
-   ipython rl_deepracer_coach_robomaker.py
-   ```
+      ```
+      source ~/venv/bin/activate
+      cd ~/deepracer/rl_coach/
+      source env.sh
+      ipython rl_deepracer_coach_robomaker.py
+      ```
 
-   Exit from current session (Make sure you are not terminating the session. Keep SageMaker running on background)
+   1. Exit from current session (Make sure you are not terminating the session. Keep SageMaker running on background)
    
 1. Run RoboMaker
+
+   1. Write machine IP into environment variable (Only for first time)
+
+      ```
+      echo "S3_ENDPOINT_URL=http://$(hostname -i):9000" >> ~/deepracer/robomaker.env
+      ```
    
-   Open a new terminal window, or new `tmux` session if you are using SSH
+   1. Open a new terminal window, or new `tmux` session if you are using SSH
 
-   ```
-   source ~/venv/bin/activate
-   cd ~/deepracer/
-   docker run --rm --name dr --env-file ./robomaker.env -v $(pwd)/simulation/aws-robomaker-sample-application-deepracer/simulation_ws/src:/app/robomaker-deepracer/simulation_ws/src --network sagemaker-local -p 8080:5900 -it richardfan1126/deepracer_robomaker:console_v2.0
-   ```
+      ```
+      source ~/venv/bin/activate
+      cd ~/deepracer/
+      docker run --rm --name dr --env-file ./robomaker.env -v $(pwd)/simulation/aws-robomaker-sample-application-deepracer/simulation_ws/src:/app/robomaker-deepracer/simulation_ws/src --network sagemaker-local -p 8080:5900 -it richardfan1126/deepracer_robomaker:console_v2.0
+      ```
 
-   Exit from current session (Make sure you are not terminating the session. Keep RoboMaker running on background)
+   1. Exit from current session (Make sure you are not terminating the session. Keep RoboMaker running on background)
 
    
