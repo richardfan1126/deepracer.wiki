@@ -109,6 +109,8 @@ Running this stack requires you to open multiple terminal windows. If you are us
       minio server data/
       ```
 
+   1. Exit from the current session (Make sure you are not terminating the session. Keep Minio running on background)
+
 1. Start SageMaker
    
    1. Open a new terminal window, or new `tmux` session if you are using SSH
