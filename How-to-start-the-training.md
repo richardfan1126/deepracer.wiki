@@ -1,8 +1,10 @@
 Running this stack requires you to open multiple terminal windows. If you are using local machine, you are fine. If you are using SSH to access remote machine, I recommend you to use `tmux` to create multiple session
 
-[Learn more](https://linuxize.com/post/getting-started-with-tmux/)
+[Learn more about tmux](https://linuxize.com/post/getting-started-with-tmux/)
 
-## Steps (For Ubuntu Linux)
+**This guide is for Ubuntu Linux. There may be some difference for other OS**
+
+## Setup
 
 1. Clone the repository
 
@@ -49,7 +51,7 @@ Running this stack requires you to open multiple terminal windows. If you are us
    sudo usermod -aG docker $USER
    ```
    
-   After installing, logout from current user, or exit from SSH session and re-login
+   After installing, logout from the current user, or exit from SSH session and re-login
 
 1. Pull docker images
    ```
@@ -66,19 +68,19 @@ Running this stack requires you to open multiple terminal windows. If you are us
       minio server data/
       ```
    
-      Markdown the `AccessKey` and `SecretKey` shown, and exit from current session (Make sure you are not terminating the session. Keep Minio running on background)
+      Markdown the `AccessKey` and `SecretKey` shown, and exit from the current session (Make sure you are not terminating the session. Keep Minio running on background)
    
    1. Put `AccessKey` and `SecretKey` into config files
       * `~/deepracer/rl_coach/env.sh`
       * `~/deepracer/robomaker.env`
 
-   1. Create new bucket
+   1. Create a new bucket
       
       1. Open browser, and go to `http://<machine_ip>:9000`
 
       1. Use the `AccessKey` and `SecretKey` to login
 
-      1. Click the button on bottom right corner and click `Create bucket`
+      1. Click the button on the bottom right corner and click `Create bucket`
 
       1. Name the bucket `bucket`, then press `Enter`
 
@@ -86,13 +88,24 @@ Running this stack requires you to open multiple terminal windows. If you are us
 
    1. Copy pre-defined custom files into the bucket
       
-      Go back to terminal
+      Go back to the terminal
       
       ```
       cp -r ~/deepracer/custom_files/ ~/data/bucket/
       ```
 
-1. Run SageMaker
+## Run the training
+
+1. Start Minio (If you haven't started during setup)
+
+   1. Open a new terminal window, or new `tmux` session if you are using SSH
+   
+      ```
+      cd ~
+      minio server data/
+      ```
+
+1. Start SageMaker
    
    1. Open a new terminal window, or new `tmux` session if you are using SSH
    
@@ -103,11 +116,11 @@ Running this stack requires you to open multiple terminal windows. If you are us
       ipython rl_deepracer_coach_robomaker.py
       ```
 
-   1. Exit from current session (Make sure you are not terminating the session. Keep SageMaker running on background)
+   1. Exit from the current session (Make sure you are not terminating the session. Keep SageMaker running on background)
    
-1. Run RoboMaker
+1. Start RoboMaker
 
-   1. Write machine IP into environment variable (Only for first time)
+   1. Write machine IP into environment variable (Only for the first time)
 
       ```
       echo "S3_ENDPOINT_URL=http://$(hostname -i):9000" >> ~/deepracer/robomaker.env
@@ -121,6 +134,6 @@ Running this stack requires you to open multiple terminal windows. If you are us
       docker run --rm --name dr --env-file ./robomaker.env -v $(pwd)/simulation/aws-robomaker-sample-application-deepracer/simulation_ws/src:/app/robomaker-deepracer/simulation_ws/src --network sagemaker-local -p 8080:5900 -it richardfan1126/deepracer_robomaker:console_v2.0
       ```
 
-   1. Exit from current session (Make sure you are not terminating the session. Keep RoboMaker running on background)
+   1. Exit from the current session (Make sure you are not terminating the session. Keep RoboMaker running on background)
 
    
