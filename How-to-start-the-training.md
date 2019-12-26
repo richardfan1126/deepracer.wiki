@@ -94,6 +94,10 @@ Running this stack requires you to open multiple terminal windows. If you are us
       cp -r ~/deepracer/custom_files/ ~/data/bucket/
       ```
 
+## Customize training
+
+[Customize training](https://github.com/richardfan1126/deepracer/wiki/Customize-training)
+
 ## Run the training
 
 1. Start Minio (If you haven't started during setup)
