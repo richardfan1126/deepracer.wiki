@@ -129,7 +129,7 @@ Running this stack requires you to open multiple terminal windows. If you are us
    1. Write machine IP into environment variable (Only for the first time)
 
       ```
-      echo "S3_ENDPOINT_URL=http://$(hostname -i):9000" >> ~/deepracer/robomaker.env
+      echo "S3_ENDPOINT_URL=http://$(hostname -I | cut -d' ' -f1):9000" >> ~/deepracer/robomaker.env
       ```
    
    1. Open a new terminal window, or new `tmux` session if you are using SSH
