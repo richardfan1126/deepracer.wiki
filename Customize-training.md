@@ -71,3 +71,95 @@
    All tracks available for training are inside `deepracer/simulation/aws-robomaker-sample-application-deepracer/simulation_ws/src/deepracer_simulation/worlds/` Simply put the filename (without `.world`) into `WORLD_NAME`
 
    **Make sure the value in these 2 files are same**
+
+# Action space
+
+   * `<minio_bucket_path>/custom_files/model_metadata.json`
+
+      ```
+      {
+          "action_space": [
+              {
+                  "steering_angle": -30,
+                  "speed": 0.4,
+                  "index": 0
+              },
+              {
+                  "steering_angle": -30,
+                  "speed": 0.8,
+                  "index": 1
+              },
+              ...
+          ],
+          ...
+      }
+      ```
+
+   * Make sure `index` is starting from 0 and in increment of 1
+
+# Reward function
+
+   * Save your reward function into `<minio_bucket_path>/custom_files/reward.py`
+
+# Vehicle mod specifications
+
+   For more detail, please read: [Understand Sensors Enabling Racing Types Supported by AWS DeepRacer](https://docs.aws.amazon.com/deepracer/latest/developerguide/deepracer-choose-race-type.html)
+
+   * `<minio_bucket_path>/custom_files/model_metadata.json`
+
+      ```
+      {
+          "action_space": [
+              ...
+          ],
+          "sensor": [
+              "LIDAR",
+              "STEREO_CAMERAS"
+          ],
+          "neural_network": "DEEP_CONVOLUTIONAL_NETWORK_SHALLOW",
+          ...
+      }
+      ```
+
+      * `sensor`
+
+         | Option | Value |
+         | --- | --- |
+         | Single Camera | `FRONT_FACING_CAMERA` |
+         | Stereo camera | `STEREO_CAMERAS` |
+         | LIDAR sensor | `LIDAR` |
+
+         Examples:
+
+         1. Single camera with a LIDAR sensor
+
+            ```
+            "sensor": [
+                "LIDAR",
+                "FRONT_FACING_CAMERA"
+            ],
+            ```
+
+         1. Single camera without LIDAR sensor
+
+            ```
+            "sensor": [
+                "FRONT_FACING_CAMERA"
+            ],
+            ```
+
+         1. Stereo camera with a LIDAR sensor
+
+            ```
+            "sensor": [
+                "LIDAR",
+                "STEREO_CAMERAS"
+            ],
+            ```
+
+      * `neural_network`
+
+         | Option | Value |
+         | --- | --- |
+         | 3 Layer CNN | `DEEP_CONVOLUTIONAL_NETWORK_SHALLOW` |
+         | 5 Layer CNN | `DEEP_CONVOLUTIONAL_NETWORK` |
