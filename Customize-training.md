@@ -163,3 +163,44 @@
          | --- | --- |
          | 3 Layer CNN | `DEEP_CONVOLUTIONAL_NETWORK_SHALLOW` |
          | 5 Layer CNN | `DEEP_CONVOLUTIONAL_NETWORK` |
+
+# Race type
+
+   For more detail, please read: [Understand Sensors Enabling Racing Types Supported by AWS DeepRacer](https://docs.aws.amazon.com/deepracer/latest/developerguide/deepracer-choose-race-type.html)
+
+   **All values in this file should be enclosed by double quotes regardless of the data type**
+
+   * `<minio_bucket_path>/custom_files/training_params.yaml`
+
+      ```
+      ---
+      ...
+      RACE_TYPE: "TIME_TRIAL"
+      ...
+      ```
+      
+      1. `RACE_TYPE`
+
+         | Option | Value |
+         | --- | --- |
+         | Time trial | `TIME_TRIAL` |
+         | Object avoidance | `OBJECT_AVOIDANCE` |
+         | Head-to-head racing | `HEAD_TO_HEAD_RACING` |
+
+      1. For Object avoidance, add these keys manually
+
+         | Key | Description | Possible values |
+         | --- | --- | --- |
+         | `NUMBER_OF_OBSTACLES` | Number of objects on a track | `int`<br/>from 1 to 6 |
+         | `OBSTACLE_TYPE` | Object Type (Only support box now) | `BOX` |
+         | `RANDOMIZE_OBSTACLE_LOCATIONS` | Obstacle location (Fixed or Random) | `true` (Random) or `false` (Fixed) |
+
+      1. For Head-to-head racing, add these keys manually
+
+         | Key | Description | Possible values |
+         | --- | --- | --- |
+         | `NUMBER_OF_BOT_CARS` | number of bot vehicle(s) | `int`<br/>from 1 to 4 |
+         | `BOT_CAR_SPEED` | speed for bot vehicles | `number`<br/>between 0.1 and 4 |
+         | `IS_LANE_CHANGE` | Enable lane changes | `true` or `false` |
+         | `UPPER_LANE_CHANGE_TIME` | maximum time interval for each bot to randomly change lanes | `int`<br/>from 2 to 5 |
+         | `LOWER_LANE_CHANGE_TIME` | minimum time interval for each bot to randomly change lanes | `int`<br/>from 1 to 4 |
