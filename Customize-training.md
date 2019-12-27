@@ -201,6 +201,6 @@
          | --- | --- | --- |
          | `NUMBER_OF_BOT_CARS` | number of bot vehicle(s) | `int`<br/>from 1 to 4 |
          | `BOT_CAR_SPEED` | speed for bot vehicles | `number`<br/>between 0.1 and 4 |
-         | `IS_LANE_CHANGE` | Enable lane changes | `true` or `false` |
+         | `IS_LANE_CHANGE` | Enable lane changes for bot vehicle | `true` or `false` |
          | `UPPER_LANE_CHANGE_TIME` | maximum time interval for each bot to randomly change lanes | `int`<br/>from 2 to 5 |
          | `LOWER_LANE_CHANGE_TIME` | minimum time interval for each bot to randomly change lanes | `int`<br/>from 1 to 4 |
