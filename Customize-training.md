@@ -101,6 +101,8 @@
 
    * Save your reward function into `<minio_bucket_path>/custom_files/reward.py`
 
+   * Learn more about reward function here: [AWS DeepRacer Reward Function Referenc](https://docs.aws.amazon.com/deepracer/latest/developerguide/deepracer-reward-function-reference.html)
+
 # Vehicle mod specifications
 
    For more detail, please read: [Understand Sensors Enabling Racing Types Supported by AWS DeepRacer](https://docs.aws.amazon.com/deepracer/latest/developerguide/deepracer-choose-race-type.html)
